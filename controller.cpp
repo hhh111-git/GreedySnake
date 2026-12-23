@@ -174,6 +174,7 @@ void Controller::Select()//游戏的选择界面
 		break;
 	case 5:
 		speed = 10;
+		break;
 	default:
 		break;
 	}
@@ -224,8 +225,57 @@ void Controller::DrawGame()//画游戏界面
 	std::cout << "方向键移动";
 	SetCursorPosition(33, 15);
 	std::cout << "ESC暂停";
+	if (key == 5)
+		DrawThanos();
 
 
+}
+void Controller::DrawThanos()
+{
+	// 20×14 彩色像素画，每个字符 = 1 个像素：
+	// d 紫皮肤  p 暗紫(轮廓/眉/鼻/嘴/下巴竖纹)  w 眼白  b 浅蓝眼
+	// y 亮金    g 暗金    u 蓝甲    . 透明
+	const char* art[14] = {
+		"......dddddddd......",
+		"....dddddddddddd....",
+		"...dddddddddddddd...",
+		"..pddddddddddddddp..",
+		"..pdppppddddppppdp..",
+		"..pddwbddddddbwddp..",
+		"..pddddddppddddddp..",
+		"..pddpddpddpddpddp..",
+		"..pdddppppppppdddp..",
+		"..pddddddddddddddp..",
+		"..pddddpdppdpddddp..",
+		"....pddddddddddp....",
+		"..gyyyyyggggyyyyyg..",
+		".pyygggguuuuggggyyp."
+	};
+	auto color = [](char c) -> int {
+		switch (c)
+		{
+		case 'd': return 13; // 亮紫：皮肤
+		case 'p': return 5;  // 暗紫：阴影、轮廓
+		case 'w': return 15; // 白：眼白
+		case 'b': return 11; // 浅蓝：眼睛
+		case 'y': return 14; // 亮金：肩甲
+		case 'g': return 6;  // 暗金：肩甲阴影
+		case 'u': return 1;  // 深蓝：胸甲
+		default:  return 0;  // 透明（黑底）
+		}
+		};
+	for (int r = 0; r < 14; ++r)
+	{
+		SetCursorPosition(31, 17 + r);
+		for (int c = 0; c < 20; c += 2)
+		{
+			int fg = color(art[r][c]);        // 左半像素
+			int bg = color(art[r][c + 1]);    // 右半像素
+			SetColor(fg | (bg << 4));
+			std::cout << "▌";
+		}
+	}
+	SetColor(3); // 还原侧栏颜色
 }
 int Controller::PlayGame()
 {
