@@ -42,7 +42,11 @@ void Controller::Select()//游戏的选择界面
 	std::cout << "困难模式";
 	SetCursorPosition(27, 28);
 	std::cout << "炼狱模式";
-	//SetCursorPosition 自行添加灭霸模式
+	//SetCursorPosition 添加灭霸模式
+	SetCursorPosition(27, 30);
+	std::cout << "灭霸模式";
+
+
 	SetCursorPosition(0, 31);
 	score = 0;
 	//上下方向键选择模块
@@ -86,12 +90,20 @@ void Controller::Select()//游戏的选择界面
 						std::cout << "炼狱模式";
 						--key;
 						break;
-
+					case 5:
+						SetCursorPosition(27, 28);
+						SetBackColor();
+						std::cout << "炼狱模式";
+						SetCursorPosition(27, 30);
+						SetColor(3);
+						std::cout << "灭霸模式";
+						--key;
+						break;
 					}
 				}
 				break;
 				case 80://下方向键
-					if (key < 4)
+					if (key < 5)
 					{
 						switch (key)
 						{
@@ -123,6 +135,15 @@ void Controller::Select()//游戏的选择界面
 							std::cout << "困难模式";
 							++key;
 							break;
+						case 4:
+							SetCursorPosition(27, 30);
+							SetBackColor();
+							std::cout << "灭霸模式";
+							SetCursorPosition(27, 28);
+							SetColor(3);
+							std::cout << "炼狱模式";
+							++key;
+							break;
 						}
 
 					}
@@ -151,6 +172,8 @@ void Controller::Select()//游戏的选择界面
 	case 4:
 		speed = 30;
 		break;
+	case 5:
+		speed = 10;
 	default:
 		break;
 	}
@@ -186,6 +209,9 @@ void Controller::DrawGame()//画游戏界面
 		break;
 	case 4:
 		std::cout << "炼狱模式";
+		break;
+	case 5:
+		std::cout << "灭霸模式";
 		break;
 	default:
 		break;
