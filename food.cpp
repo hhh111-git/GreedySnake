@@ -6,8 +6,8 @@ void Food::DrawFood(Snake& csnake)//画出食物
 {
 	while (true)
 	{
-		int tmp_x = rand() % 28+2;
-		int tmp_y = rand() % 28+2;
+		int tmp_x = rand() % 27+2;
+		int tmp_y = rand() % 27+2;
 		bool flag = false;
 		for (auto& point : csnake.snake)
 		{
