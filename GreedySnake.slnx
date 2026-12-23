@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="GreedySnake.vcxproj" Id="54e6aa3c-c013-4c74-8e6a-a2ed2b14362a" />
+</Solution>
