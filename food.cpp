@@ -6,8 +6,8 @@ void Food::DrawFood(Snake& csnake)//画出食物
 {
 	while (true)
 	{
-		int tmp_x = rand() % 27+3;
-		int tmp_y = rand() % 27+3;
+		int tmp_x = rand() % 26+3;
+		int tmp_y = rand() % 26+3;
 		bool flag = false;
 		for (auto& point : csnake.snake)
 		{
@@ -42,8 +42,8 @@ void  Food::DrawBigFood(Snake& csnake)//画出限时食物
 	progress_bar = 42;
 	while (true)
 	{
-		int tmp_x = rand() % 27+3;
-		int tmp_y = rand() % 27+3;
+		int tmp_x = rand() % 26+3;
+		int tmp_y = rand() % 26+3;
 		bool flag = false;
 		for (auto& point : csnake.snake)
 		{
